@@ -1,0 +1,26 @@
+<div
+  class="w-full max-w-sm mx-auto rounded overflow-hidden shadow-lg bg-zinc-900  scale-100 md:scale-95 md:hover:scale-105 transition-transform duration-400"
+>
+  <img
+    class="w-full h-48 object-cover"
+    src="{{ gameItem().background_image }}"
+    alt=""
+  />
+  <div class="px-6 py-4">
+    <div
+      class="font-bold text-white text-center text-xl mb-2 cursor-pointer hover:opacity-70 transition duration-500"
+      (click)="searchGame(gameItem().id); OpenMoodal()"
+      
+      >
+      {{ gameItem().name }}
+    </div>
+  </div>
+  <div class="px-6 pt-4 pb-2">
+    <span
+      class="inline-block bg-zinc-700 rounded-[10px] px-3 py-1 text-sm font-semibold text-white mr-2 mb-2"
+    >
+      <i class="fa-solid fa-plus"></i> {{ gameItem().reviews_count }}</span
+    >
+
+  </div>
+</div>

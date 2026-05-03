@@ -1,0 +1,43 @@
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+  @for (item_videogame of getPaginatedGames(); track $index) {  <app-card-videogame-item [gameItem]="item_videogame" (openGame)="openModal()"  />
+
+  }
+</div>
+
+@if (isOpen()) {
+  <app-modal-game (close)="closeModal()" />
+}
+
+
+
+
+
+
+
+
+
+<div class="flex flex-wrap items-center justify-center gap-3 mt-8">
+  
+  <button
+    (click)="page = page - 1"
+    [disabled]="page === 1"
+    class="px-4 py-2 text-sm md:text-base bg-gray-800 text-white rounded-lg shadow hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition"
+  > <i class="fa-solid fa-arrow-left"></i>
+     Anterior
+  </button>
+
+  <span class="px-4 py-2 text-sm md:text-base bg-gray-900 text-white rounded-lg shadow">
+    Página {{ page }}
+  </span>
+
+  <button
+    (click)="page = page + 1"
+    class="px-4 py-2 text-sm md:text-base bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-500 transition"
+  >
+  <i class="fa-solid fa-arrow-right"></i>
+    Siguiente 
+  </button>
+
+</div>
+  

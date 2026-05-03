@@ -1,0 +1,15 @@
+<div class="bg-gray-900 min-h-screen w-full overflow-y-auto">
+  <div class="max-w-6xl mx-auto px-4 ">
+    
+    <div class="pt-6">
+      <app-search-game />
+    </div>
+
+    <div class="my-8 ">
+      <app-card-videogame [videogame_items]="videogameGet.videogameArray()" />
+    </div>
+
+  </div>
+
+  <router-outlet />
+</div>
